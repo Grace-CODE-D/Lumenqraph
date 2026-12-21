@@ -29,6 +29,12 @@
 use sqlx::PgPool;
 use tracing::{info, warn};
 
+/// Deprecated compatibility metric. Delivery rows are now retained and pruned
+/// by the webhooks service, so the indexer no longer increments this counter.
+pub fn webhook_deliveries_dropped_by_retention_total() -> u64 {
+    0
+}
+
 /// Rows per DELETE. Small enough that each transaction is short.
 const BATCH: i64 = 5_000;
 
